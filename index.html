@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simpsons Military Hospital</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <h2>Simpsons Military Hospital</h2>
+      <nav class="nav">
+        <button onclick="showSection('homeSection')">Home</button>
+        <button onclick="showSection('menuSection')">Menu</button>
+        <button onclick="showSection('aboutSection')">About Us</button>
+        <button onclick="showSection('contactSection')">Contact Us</button>
+      </nav>
+    </header>
+
+    <main class="container">
+      <!-- 1. HOME & LOGIN -->
+      <section id="homeSection" class="section active">
+        <div class="card">
+          <h1>Welcome to Simpsons Military Hospital</h1>
+          <p>
+            Simple web version refactored from Java Swing for easy presentation
+            and browser use.
+          </p>
+          <p>
+            <strong>Login Test:</strong> Username = <code>admin</code> |
+            Password = <code>admin</code>
+          </p>
+        </div>
+
+        <div id="loginBox" class="card">
+          <h3>Admin Login</h3>
+          <input
+            type="text"
+            id="loginUser"
+            value="admin"
+            placeholder="Username"
+          />
+          <input
+            type="password"
+            id="loginPass"
+            value="admin"
+            placeholder="Password"
+          />
+          <button onclick="loginAdmin()">Login</button>
+          <p id="loginMsg" class="msg"></p>
+        </div>
+      </section>
+
+      <!-- 2. MANAGEMENT MENU -->
+      <section id="menuSection" class="section">
+        <div class="card">
+          <div class="top-row">
+            <h2>Management Menu</h2>
+            <button class="btn-outline" onclick="logoutAdmin()">Logout</button>
+          </div>
+
+          <div class="tabs">
+            <button onclick="showTab('outpatientTab')">Add Patient</button>
+            <button onclick="showTab('patientsTab')">Patient DB</button>
+            <button onclick="showTab('doctorsTab')">Doctor DB</button>
+            <button onclick="showTab('billingTab')">Billing</button>
+          </div>
+
+          <!-- Tab A: Add Outpatient -->
+          <div id="outpatientTab" class="tab-content active">
+            <h3>Add Out-Patient</h3>
+            <input type="text" id="pName" placeholder="Patient Name" />
+            <input type="text" id="pAddress" placeholder="Address" />
+            <input type="text" id="pPhone" placeholder="Phone Number" />
+            <input type="number" id="pAge" placeholder="Age" />
+            <input type="text" id="pSex" placeholder="Sex (Male/Female)" />
+            <input type="text" id="pIllness" placeholder="Illness" />
+            <button onclick="addPatient()">Save Patient</button>
+            <p id="patientMsg" class="msg"></p>
+          </div>
+
+          <!-- Tab B: Patient DB & Edit -->
+          <div id="patientsTab" class="tab-content">
+            <h3>Patients List</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Address</th>
+                  <th>Phone</th>
+                  <th>Age</th>
+                  <th>Sex</th>
+                  <th>Illness</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="patientsTableBody"></tbody>
+            </table>
+
+            <div id="editPatientBox" class="sub-box hidden">
+              <h4>Edit Patient #<span id="editPId"></span></h4>
+              <input type="text" id="editPName" placeholder="Name" />
+              <input type="text" id="editPAddress" placeholder="Address" />
+              <input type="text" id="editPPhone" placeholder="Phone" />
+              <input type="number" id="editPAge" placeholder="Age" />
+              <input type="text" id="editPSex" placeholder="Sex" />
+              <input type="text" id="editPIllness" placeholder="Illness" />
+              <button onclick="savePatientEdit()">Update Patient</button>
+              <button class="btn-outline" onclick="cancelPatientEdit()">
+                Cancel
+              </button>
+            </div>
+          </div>
+
+          <!-- Tab C: Doctor DB & Edit -->
+          <div id="doctorsTab" class="tab-content">
+            <h3>Add Doctor</h3>
+            <input type="text" id="dName" placeholder="Doctor Name" />
+            <input type="text" id="dSpec" placeholder="Specialisation" />
+            <input type="text" id="dAddress" placeholder="Address" />
+            <input type="text" id="dPhone" placeholder="Phone" />
+            <button onclick="addDoctor()">Save Doctor</button>
+
+            <h3>Doctors List</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Specialisation</th>
+                  <th>Address</th>
+                  <th>Phone</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="doctorsTableBody"></tbody>
+            </table>
+
+            <div id="editDoctorBox" class="sub-box hidden">
+              <h4>Edit Doctor #<span id="editDId"></span></h4>
+              <input type="text" id="editDName" placeholder="Doctor Name" />
+              <input type="text" id="editDSpec" placeholder="Specialisation" />
+              <input type="text" id="editDAddress" placeholder="Address" />
+              <input type="text" id="editDPhone" placeholder="Phone" />
+              <button onclick="saveDoctorEdit()">Update Doctor</button>
+              <button class="btn-outline" onclick="cancelDoctorEdit()">
+                Cancel
+              </button>
+            </div>
+          </div>
+
+          <!-- Tab D: Billing -->
+          <div id="billingTab" class="tab-content">
+            <h3>Patient Billing</h3>
+            <label>Select Patient ID:</label>
+            <select id="billPatientSelect" onchange="renderBill()"></select>
+
+            <input
+              type="text"
+              id="billItem"
+              placeholder="Bill Item (e.g. Consultation)"
+            />
+            <input type="number" id="billAmount" placeholder="Amount" />
+            <button onclick="addBillItem()">Add Bill Item</button>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Amount</th>
+                </tr>
+              </thead>
+              <tbody id="billTableBody"></tbody>
+            </table>
+            <h4 id="billTotal">Total Payable: $0</h4>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. ABOUT US -->
+      <section id="aboutSection" class="section">
+        <div class="card">
+          <h2>About Us</h2>
+          <h3>Our Mission</h3>
+          <p>
+            To provide quality care and service in the prevention, diagnosis,
+            and treatment of illness.
+          </p>
+          <h3>Who We Are</h3>
+          <p>
+            At Simpsons Military Hospital, our team is dedicated to supporting
+            patients and families with care and discipline.
+          </p>
+        </div>
+      </section>
+
+      <!-- 4. CONTACT US -->
+      <section id="contactSection" class="section">
+        <div class="card">
+          <h2>Contact Us</h2>
+          <p>
+            <strong>Address:</strong> Medical College Ulloor Road,
+            Thiruvananthapuram, Kerala 695011
+          </p>
+          <p><strong>Email:</strong> diabolicfreak@gmail.com</p>
+
+          <input type="email" id="cEmail" placeholder="Your Email ID" />
+          <textarea
+            id="cComments"
+            rows="3"
+            placeholder="Your Comments"
+          ></textarea>
+          <button onclick="sendContact()">Submit</button>
+          <p id="contactMsg" class="msg"></p>
+
+          <h4>Messages Received:</h4>
+          <ul id="contactList"></ul>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
